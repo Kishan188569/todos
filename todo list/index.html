@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <p class="eyebrow">Daily Focus</p>
+      <h1>Todo List</h1>
+      <p class="subtitle">Capture what matters, then clear it one task at a time.</p>
+
+      <form class="todo-form" id="todo-form">
+        <label class="sr-only" for="todo-input">Add a task</label>
+        <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="toolbar">
+        <p id="status-text">0 tasks left</p>
+        <button class="ghost-button" id="clear-completed" type="button">Clear completed</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <template id="todo-item-template">
+    <li class="todo-item">
+      <label class="todo-check">
+        <input class="todo-toggle" type="checkbox">
+        <span class="checkmark" aria-hidden="true"></span>
+      </label>
+      <span class="todo-text"></span>
+      <button class="delete-button" type="button" aria-label="Delete task">Delete</button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
